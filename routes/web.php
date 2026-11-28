@@ -175,15 +175,17 @@ Route::post('load-menu-first', [App\Http\Controllers\MainController::class, 'loa
 Route::get('san-pham/{slug}', [App\Http\Controllers\MainController::class, 'detall']);
 Route::get('gioi-thieu', [App\Http\Controllers\MainController::class, 'intro']);
 Route::get('search', [App\Http\Controllers\MainController::class, 'search']);
+Route::post('boxup', [App\Http\Controllers\MainController::class, 'setCookieModal']);
 
 // trang tin tức
 Route::get('tin-tuc/{slug}', [App\Http\Controllers\MainController::class, 'categry']);
 Route::get('tin-tuc', [App\Http\Controllers\PostController::class, 'index']);
 Route::get('lien-he', [App\Http\Controllers\ContactController::class, 'index']);
+Route::post('lien-he', [App\Http\Controllers\ContactController::class, 'store'])->name('contact.store');
 
 //
 Route::get('blog', [App\Http\Controllers\BlogController::class, 'index'])->name('blog');
-Route::get('blog/{slug}/{id}', [App\Http\Controllers\BlogController::class, 'detail']);
+Route::get('blog/{id}', [App\Http\Controllers\BlogController::class, 'detail']);
 Route::get('blog/query', [App\Http\Controllers\BlogController::class, 'search']);
 
 // public trang sản phẩm

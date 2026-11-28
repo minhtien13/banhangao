@@ -143,19 +143,23 @@ class productService
     public function productSelect($num)
     {
         if ($num == 1) {
-            return product::where('price_sale', 0)->orderByDesc('price')->get();
+            // Giá tăng dần (Price Ascending)
+            return product::where('is_active', 1)->orderBy('price', 'ASC')->get();
         }
 
         if ($num == 2) {
-            return product::where('price_sale', 0)->orderBy('price', 'ASC')->get();
+            // Giá giảm dần (Price Descending)
+            return product::where('is_active', 1)->orderBy('price', 'DESC')->get();
         }
 
         if ($num == 4) {
-            return product::where('price_sale', '!=', 0)->orderByDesc('price_sale')->get();
+            // Giảm giá (On Sale)
+            return product::where('is_active', 1)->where('price_sale', '>', 0)->orderByDesc('price_sale')->get();
         }
 
         if ($num == 3) {
-            return product::orderByDesc('id')->get();
+            // Mới nhất (Newest)
+            return product::where('is_active', 1)->orderByDesc('id')->get();
         }
     }
 }

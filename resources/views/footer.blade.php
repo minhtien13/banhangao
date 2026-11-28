@@ -184,20 +184,22 @@
   </footer>
 </div>
 
-{{-- <div class="overlay modal__overlay oh"></div>
-<div class="modal oh">
-  <a href="javascript:void(0)" class="modal__link">
-    <img
-      src="https://images.unsplash.com/photo-1687255925808-b72d686d4762?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1031&q=80"
-      alt=""
-      class="modal__image"
-    />
-  </a>
+@if (!isset($_COOKIE['modal']))
+    <div class="overlay modal__overlay oh"></div>
+    <div class="modal oh">
+    <a href="javascript:void(0)" class="modal__link">
+        <img
+        src="https://images.unsplash.com/photo-1687255925808-b72d686d4762?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1031&q=80"
+        alt=""
+        class="modal__image"
+        />
+    </a>
 
-  <span class="modal__close">
-    <i class="fas fa-times"></i>
-  </span>
-</div> --}}
+    <span class="modal__close">
+        <i class="fas fa-times"></i>
+    </span>
+    </div>
+@endif
 
 <div class="overlay detall__modal__overlay oh"></div>
 <div class="detall__modal oh">

@@ -14,7 +14,7 @@
                                 <img src="{{ $blog->thumb }}" alt="shopbasic">
                             </div>
                             <div class="blog_page__right">
-                                <a href="/blog/{{ \Str::slug($blog->title) }}/{{ $blog->id }}" class="blog_page__right-title">
+                                <a href="/blog/{{ $blog->id }}" class="blog_page__right-title">
                                     <h3>{{ $blog->title }}</h3>
                                 </a>
                                 <p class="blog_page__right-description">

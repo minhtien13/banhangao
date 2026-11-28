@@ -20,25 +20,32 @@ class CartContoller extends Controller
     public function addCart(Request $request)
     {
         $resuit = $this->cartService->add($request);
+        $product = $this->cartService->getProduct();
+        $count = count(Session::get('carts'));
 
         if ($resuit) {
-            return response()->json(['error' => false, 'message' => 'thêm vào giỏ thành công']);
+            return response()->json([
+                'error' => false,
+                'message' => 'thêm vào giỏ thành công',
+                'cartCount' => $count,
+                'product' => $product
+            ]);
         }
-        
+
         return response()->json(['error' => true, 'message' => 'thêm vào giỏ thất bại']);
     }
-   
+
     public function cartUpdateQty(Request $request)
-    {       
+    {
         $resuit = $this->cartService->cartUpdateQty($request);
 
         if ($resuit) {
             return response()->json(['error' => false, 'data' => $resuit]);
         }
-        
+
         return response()->json(['error' => true, 'message' => 'thêm vào giỏ thất bại']);
     }
-       
+
     public function index()
     {
         $resuit = $this->cartService->getProduct();
@@ -69,7 +76,7 @@ class CartContoller extends Controller
         return view('carts.checkout', [
             'title' => 'trang đặt hàng',
             'cart' =>  Session::get('carts'),
-        ]); 
+        ]);
     }
 
     public function store(Request $request)
@@ -77,9 +84,9 @@ class CartContoller extends Controller
         $resuit = $this->cartService->insertCartCurtoner($request);
 
         if ($resuit) {
-            return redirect('/gio-hang.html');
+            return redirect('/gio-hang');
         }
-        return redirect('/gio-hang.html');
+        return redirect('/gio-hang');
     }
 
     public function countQty(Request $request)

@@ -76,25 +76,18 @@ $(".search__overlay").click(function () {
     $(".search__overlay").addClass("oh");
 });
 
-$(".modal__close").click(function () {
-    $(".modal").hide();
-    $(".modal__overlay").hide();
-});
+
 setTimeout(() => {
     $(".modal").removeClass("oh");
     $(".modal__overlay").removeClass("oh");
 }, 200);
 
-$(".modal__overlay").click(function () {
-    $(".modal").hide();
-    $(".modal__overlay").hide();
-});
-
-$(".detall__modal__close").click(function () {
+$(".detall__modal__overlay").click(function () {
     $(".detall__modal").addClass("oh");
     $(".detall__modal__overlay").addClass("oh");
 });
-$(".detall__modal__overlay").click(function () {
+
+$(".detall__modal__close").click(function () {
     $(".detall__modal").addClass("oh");
     $(".detall__modal__overlay").addClass("oh");
 });

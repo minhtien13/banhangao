@@ -5,6 +5,27 @@
     @include('bread')
 
     <div class="contact">
+        @if (Session::has('success'))
+        <div class="container">
+            <div class="alertMessages">
+               <span>{{ Session::get('success') }}</span>
+            </div>
+        </div>
+        @endif
+
+        @if (Session::has('error') || $errors->any())
+        <div class="container">
+            <div class="alertMessages err">
+               <span>
+                  @if (Session::has('error'))
+                      {{ Session::get('error') }}
+                  @else
+                      {{ $errors->first() }}
+                  @endif
+               </span>
+            </div>
+        </div>
+        @endif
         <div class="container">
           <div class="contact__container">
             <div class="contact__container__wrapper">
@@ -24,33 +45,43 @@
                 </li>
               </ul>
 
-              <form action="" class="contact__container__form">
-                <h3 class="contact__container__lable">liên hệ với chung tôi</h3>
+              <form action="{{ route('contact.store') }}" method="POST" class="contact__container__form">
+                @csrf
+                <h3 class="contact__container__lable">liên hệ với chúng tôi</h3>
                 <input
                   type="text"
+                  name="name"
+                  value="{{ old('name') }}"
                   class="contact__container__form-input"
-                  placeholder="Tên, họ*"
+                  placeholder="Họ và tên*"
+                  required
                 />
                 <input
                   type="email"
+                  name="email"
+                  value="{{ old('email') }}"
                   class="contact__container__form-input"
                   placeholder="Email*"
+                  required
                 />
                 <input
                   type="text"
+                  name="phone"
+                  value="{{ old('phone') }}"
                   class="contact__container__form-input"
                   placeholder="Số điện thoại"
                 />
                 <textarea
-                  name=""
-                  id=""
+                  name="content"
+                  id="content"
                   rows="5"
                   class="contact__container__form-input contact__container__form-input--textare"
-                  placeholder="Nội dung"
-                ></textarea>
+                  placeholder="Nội dung*"
+                  required
+                >{{ old('content') }}</textarea>
 
-                <button class="btn contact__container__form-btn">
-                  Gửi liên hê của bạn
+                <button type="submit" class="btn contact__container__form-btn">
+                  Gửi liên hệ của bạn
                 </button>
               </form>
             </div>

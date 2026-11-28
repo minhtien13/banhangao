@@ -84,4 +84,9 @@ class MainController extends Controller
 
         return response()->json(['error' => false, 'data' => $resuit]);
     }
+
+    public function setCookieModal()
+    {
+        setcookie('modal', 'boxUp', time() + 3600, '/');
+    }
 }

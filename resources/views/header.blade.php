@@ -2,15 +2,6 @@
 
 <div class="main">
   <header class="header">
-    <div class="header__top">
-      <a href="/san-pham" class="header__top-link"
-        >Piên bản mới - Sự thay đổi lớn của basic</a
-      >
-      <span class="header__top-close">
-        <i class="fa-regular fa-circle-xmark"></i>
-      </span>
-    </div>
-
     <div class="container header__main">
       <label id="menu__show" class="mobile__menu-btn">
         <i class="fa-solid fa-bars"></i>

@@ -145,7 +145,7 @@ function addCart(staturs = 0) {
     var cart_qty = $("#qty").val();
     if (cart_id == 0) {
         alert(
-            "sản phẩm này bạn không thể thêm vào giỏ được xin vui lòng liên hệ với shop"
+            "sản phẩm này bạn không thể thêm vào giỏ được xin vui lòng liên hệ với shop",
         );
         $(".detall__container__add").addClass("oh");
         return false;
@@ -162,6 +162,9 @@ function addCart(staturs = 0) {
                     window.location.replace("/gio-hang");
                     return false;
                 }
+
+                // Cập nhật lại số lượng và danh sách giỏ hàng trên Header bằng AJAX
+                loadCart();
 
                 $(".message__addcart__overlay").removeClass("oh");
                 $(".message__addcart").removeClass("oh");
@@ -201,11 +204,11 @@ function loadCart() {
     // reder html cart
     $.ajax({
         type: "POST",
-        url: "cart/item",
+        url: "/cart/item",
         dataType: "JSON",
         success: function (response) {
-            $("#header__cart__dropdown__2")(response.data);
-            $("#header__cart__dropdown__1")(response.data);
+            $("#header__cart__dropdown__2").html(response.data);
+            $("#header__cart__dropdown__1").html(response.data);
         },
     });
 }
@@ -213,7 +216,7 @@ function loadCart() {
 function loadCartQty() {
     $.ajax({
         type: "POST",
-        url: "cart/qty",
+        url: "/cart/qty",
         dataType: "JSON",
         success: function (response) {
             $(".header__cart-qty").text(response.qty);
@@ -456,7 +459,7 @@ $("#filter_product").change(function () {
 
     $.ajax({
         type: "POST",
-        url: "product-select",
+        url: "/product-select",
         data: { num },
         dataType: "JSON",
         success: function (response) {
@@ -500,20 +503,39 @@ function CartUpdateQty(id, action = 1) {
 function productSlider(url, key) {
     const img = ` <img src="${url}" alt="shopbasic" class="detall__container__ima-image">`;
     const items = document.querySelectorAll(
-        ".detall__container__slider__left__list-item"
+        ".detall__container__slider__left__list-item",
     );
 
     items.forEach((item, index) => {
         if (index != key) {
             item.classList.remove(
-                "detall__container__slider__left__list-item--active"
+                "detall__container__slider__left__list-item--active",
             );
         } else {
             items[key].classList.add(
-                "detall__container__slider__left__list-item--active"
+                "detall__container__slider__left__list-item--active",
             );
         }
     });
 
     $("#detail__img__id").html(img);
+}
+$(".modal__overlay").click(function () {
+    closeBoxUp();
+    $(".modal").hide();
+    $(".modal__overlay").hide();
+});
+$(".modal__close").click(function () {
+    closeBoxUp();
+    $(".modal").hide();
+    $(".modal__overlay").hide();
+});
+
+function closeBoxUp() {
+    $.ajax({
+        type: "POST",
+        url: "/boxup",
+        dataType: "JSON",
+        success: function (response) {},
+    });
 }

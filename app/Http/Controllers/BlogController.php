@@ -34,7 +34,7 @@ class BlogController extends Controller
         ]);
     }
 
-    public function detail($slug, $id)
+    public function detail($id)
     {
         $blog = $this->blog->detail($id);
         if (!$blog) return redirect('/blog');
