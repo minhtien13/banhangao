@@ -21,7 +21,7 @@ class ProductController extends Controller
     {
         return view('product', [
             'title' => 'tất cả sản phẩm - SHOPBASIC',
-            'product' => $this->product->getShow('', 10),
+            'product' => $this->product->getShow('', 4),
             'page' => 1,
             'staturs' => 1
         ]);

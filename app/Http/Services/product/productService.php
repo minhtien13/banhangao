@@ -97,8 +97,8 @@ class productService
                 ->get();
     }
 
-    public function getListMenu($menuId = 0, $id = 0) {
-        return product::where('is_active', 1)->where('menu_id', $menuId)->limit(8)->orderByDesc("id")->get();
+    public function getListMenu($menuId = 0, $page = 5) {
+        return product::where('is_active', 1)->where('menu_id', $menuId)->orderByDesc("id")->paginate($page);
     }
 
     public function getDetall($id = 0, $url = '')

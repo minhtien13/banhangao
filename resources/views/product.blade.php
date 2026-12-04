@@ -1,8 +1,8 @@
 @extends('main')
 
 @section('container')
-   
-  @include('bread')    
+
+  @include('bread')
 
   @include('banner')
 
@@ -53,5 +53,11 @@
   </section>
 
   @include('porducts.loo')
-  
+
+  @if ( isset($staturs) && $staturs == 1 )
+      <ul>
+        {{ $product->links() }}
+      </ul>
+  @endif
+
   @endsection
